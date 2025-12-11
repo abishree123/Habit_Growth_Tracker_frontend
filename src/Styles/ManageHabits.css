@@ -1,0 +1,98 @@
+.manageContainer {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.addBox {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 30px;
+  background-color: #f9f9f9;
+}
+
+.addBox h2 {
+  margin-bottom: 10px;
+}
+
+.addBox label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.addBox input,
+.addBox select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.formRow {
+  margin-top: 10px;
+}
+
+.addBox button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.addBox button:hover {
+  background-color: #45a049;
+}
+
+.habitsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.habitsTable th,
+.habitsTable td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+.habitsTable th {
+  background-color: #f2f2f2;
+}
+
+.actionLink {
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.actionLink:hover {
+  color: #0056b3;
+}
+
+.footerLink {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.dashboardLink {
+  text-decoration: none;
+  font-weight: bold;
+  color: #333;
+}
+
+.dashboardLink:hover {
+  color: #007bff;
+}
