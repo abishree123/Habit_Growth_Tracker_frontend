@@ -1,4 +1,3 @@
-// src/Pages/Home.jsx
 import React from "react";
 import { NavLink } from "react-router-dom";
 import "../Styles/Home.css";

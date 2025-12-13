@@ -8,13 +8,15 @@ function App() {
   useEffect(() => {
     const fetchHabitsData = async () => {
       try {
-        const response = await fetch("http://localhost:3000/Habits.json");
+        const response = await fetch("/Habits.json");
         const da = await response.json();
-        setData(da);
+
+        setData(da.habits || []);
       } catch (err) {
         console.log(err);
       }
     };
+
     fetchHabitsData();
   }, []);
 
@@ -39,8 +41,7 @@ function App() {
           <NavLink to="/reminder">Reminder</NavLink>
         </div>
       </header>
-
-      {/* Pass both data and setData to all child routes */}
+      
       <Outlet context={{ data, setData }} />
     </div>
   );

@@ -1,0 +1,73 @@
+/* Wrapper centers content vertically and horizontally */
+.loginWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f0f4f8; /* light background */
+}
+
+.loginContainer {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 2rem;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.loginForm h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.loginForm label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+.loginForm input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.loginForm button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.loginForm button:hover {
+  background-color: #45a049;
+}
+
+.regLink {
+  margin-top: 15px;
+  font-size: 14px;
+}
+.regLink a {
+  color: #4caf50;
+  text-decoration: none;
+}
+.regLink a:hover {
+  text-decoration: underline;
+}

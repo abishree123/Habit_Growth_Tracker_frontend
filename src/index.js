@@ -13,6 +13,7 @@ import Dashboard from "./Pages/Dashboard";
 import Progress from "./Pages/Progress";
 import Reminder from "./Pages/Reminder";
 
+
 const routerVariables = createBrowserRouter([
   {
     path: "/",

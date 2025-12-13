@@ -1,16 +1,9 @@
 import { useOutletContext } from "react-router-dom";
 import "../Styles/Dashboard.css";
-import HabitsCard from "../Components/HabitsCard";
 
 const Dashboard = () => {
-  let { data } = useOutletContext();
-
-  console.log("DATA RECEIVED →", data);
-
-
-  if (!Array.isArray(data)) {
-    data = [];
-  }
+  const { data } = useOutletContext();
+  const habits = Array.isArray(data) ? data : [];
 
   return (
     <div className="dashboardContainer">
@@ -18,14 +11,20 @@ const Dashboard = () => {
       <h2>Today's Habits</h2>
 
       <div className="habitsGrid">
-        {data.length > 0 ? (
-          data.map((item) => (
-            <HabitsCard key={item.id || item._id} item={item} />
+        {habits.length > 0 ? (
+          habits.map((item) => (
+            <div key={item.habitId} className="habitCard">
+              <p><strong>{item.habitName}</strong></p>
+              <p>Frequency: {item.frequency}</p>
+              <p>Reminder: {item.defaultReminder || "--"}</p>
+            </div>
           ))
         ) : (
           <p>No habits available</p>
         )}
       </div>
+
+     
     </div>
   );
 };

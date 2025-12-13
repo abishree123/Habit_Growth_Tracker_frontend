@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 function Header() {
+  //let [show,setShow]= useState(localStorage.getItem("auth"))
   return (
     <header className='header'>
       

@@ -2,35 +2,50 @@ import { useState } from "react";
 import { useOutletContext, Link } from "react-router-dom";
 import "../Styles/ManageHabits.css";
 
-const ManageHabits = () => {
-  const context = useOutletContext();
-  let data = context?.data || [];
-  const setData = context?.setData;
+const Managehabits = () => {
+  const { data, setData } = useOutletContext();
+  const habits = Array.isArray(data) ? data : [];
 
-  if (!Array.isArray(data)) data = [];
-
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
+  const [habitName, setHabitName] = useState("");
   const [frequency, setFrequency] = useState("Daily");
   const [reminder, setReminder] = useState("");
+  const [editingId, setEditingId] = useState(null);
 
-  const addHabit = () => {
-    if (!name.trim() || !setData) return;
+  const saveHabit = () => {
+    if (!habitName.trim()) return;
 
-    const newHabit = {
-      id: Date.now(),
-      name,
-      description,
-      frequency,
-      reminder,
-    };
+    if (editingId) {
+      const updated = habits.map((h) =>
+        h.habitId === editingId  ?
+           { ...h, habitName, frequency, defaultReminder: reminder }
+          : h
+      );
+      setData(updated);
+      setEditingId(null);
+    } else {
+      const newHabit = {
+        habitId: "H" + Date.now(),
+        habitName,
+        frequency,
+        defaultReminder: reminder,
+      };
+      setData([...habits, newHabit]);
+    }
 
-    setData([...data, newHabit]);
-
-    setName("");
-    setDescription("");
+    setHabitName("");
     setFrequency("Daily");
     setReminder("");
+  };
+
+  const deleteHabit = (id) => {
+    setData(habits.filter((h) => h.habitId !== id));
+  };
+
+  const editHabit = (item) => {
+    setHabitName(item.habitName);
+    setFrequency(item.frequency);
+    setReminder(item.defaultReminder);
+    setEditingId(item.habitId);
   };
 
   return (
@@ -38,48 +53,54 @@ const ManageHabits = () => {
       <h1>Manage Habits</h1>
 
       <div className="addBox">
-        <h2>Add New Habit:</h2>
+        <h2>{editingId ? "Edit Habit" : "Add New Habit"}</h2>
+
         <label>Habit Name:</label>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter habit name" />
-        <label>Description:</label>
-        <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Enter description" />
+        <input
+          value={habitName}
+          onChange={(e) => setHabitName(e.target.value)}
+        />
 
-        <div className="formRow">
-          <label>Frequency:</label>
-          <select value={frequency} onChange={(e) => setFrequency(e.target.value)}>
-            <option value="Daily">Daily</option>
-            <option value="Weekly">Weekly</option>
-            <option value="Hourly">Hourly</option>
-          </select>
-        </div>
+        <label>Frequency:</label>
+        <select value={frequency} onChange={(e) => setFrequency(e.target.value)}>
+          <option>Daily</option>
+          <option>Weekly</option>
+          <option>Hourly</option>
+        </select>
 
-        <div className="formRow">
-          <label>Reminder:</label>
-          <input type="time" value={reminder} onChange={(e) => setReminder(e.target.value)} />
-        </div>
+        <label>Reminder:</label>
+        <input
+          type="time"
+          value={reminder}
+          onChange={(e) => setReminder(e.target.value)}
+        />
 
-        <button onClick={addHabit}>Add Habit</button>
+        <button onClick={saveHabit}>
+          {editingId ? "Update Habit" : "Add Habit"}
+        </button>
       </div>
 
-      <h2>Your Habits List:</h2>
+      <h2>Your Habits</h2>
       <table className="habitsTable">
         <thead>
           <tr>
-            <th>Habit Name</th>
+            <th>Name</th>
             <th>Frequency</th>
             <th>Reminder</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          {data.length > 0 ? (
-            data.map((item) => (
-              <tr key={item.id}>
-                <td>{item.name}</td>
+          {habits.length ? (
+            habits.map((item) => (
+              <tr key={item.habitId}>
+                <td>{item.habitName}</td>
                 <td>{item.frequency}</td>
-                <td>{item.reminder || "--"}</td>
+                <td>{item.defaultReminder || "--"}</td>
                 <td>
-                  <span className="actionLink">Edit</span> | <span className="actionLink">Delete</span>
+                  <span onClick={() => editHabit(item)} className="actionLink">Edit</span>{" "}
+                  |{" "}
+                  <span onClick={() => deleteHabit(item.habitId)} className="actionLink">Delete</span>
                 </td>
               </tr>
             ))
@@ -92,12 +113,10 @@ const ManageHabits = () => {
       </table>
 
       <div className="footerLink">
-        <Link to="/dashboard" className="dashboardLink">
-          Go to Dashboard →
-        </Link>
+        <Link to="/dashboard">Go to Dashboard →</Link>
       </div>
     </div>
   );
 };
 
-export default ManageHabits;
+export default Managehabits;
