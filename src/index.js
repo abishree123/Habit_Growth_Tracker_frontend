@@ -5,51 +5,61 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+// Pages
 import Home from "./Pages/Home";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
-import Managehabits from "./Pages/Managehabits";   
+import Managehabits from "./Pages/Managehabits";
 import Dashboard from "./Pages/Dashboard";
 import Progress from "./Pages/Progress";
 import Reminder from "./Pages/Reminder";
-
+import About from "./Pages/About";
+import Contact from "./Pages/Contact";
 
 const routerVariables = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
-       {
-        path: "/home",
-        element: <Home />,  
+      {
+        path: "home",
+        element: <Home />,
       },
       {
-        path: "/login",
+        path: "login",
         element: <Login />,
       },
       {
-        path: "/register",
-        element: <Register />,  
+        path: "register",
+        element: <Register />,
       },
       {
-        path: '/reminder/',
-        element: <Reminder />,
-      },
-       {
-        path: '/reminder/:remId',
-        element: <Reminder />,
-      },
-      {
-        path: "/managehabits",
+        path: "managehabits",
         element: <Managehabits />,
       },
       {
-        path: "/dashboard",
+        path: "dashboard",
         element: <Dashboard />,
       },
       {
-        path: "/progress",
+        path: "progress",
         element: <Progress />,
+      },
+      {
+        path: "reminder",
+        element: <Reminder />,
+      },
+      {
+        path: "reminder/:remId",
+        element: <Reminder />,
+      },
+      {
+        path: "about",
+        element: <About Us />,
+      },
+      {
+        path: "contact",
+        element: <Contact />,
       },
       {
         path: "*",

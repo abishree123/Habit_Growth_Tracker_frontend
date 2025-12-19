@@ -1,0 +1,121 @@
+.reminderContainer {
+  padding: 30px;
+  max-width: 1100px;
+  margin: auto;
+  font-family: "Segoe UI", sans-serif;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.reminderContainer h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.reminderContainer h2 {
+  margin: 25px 0 15px;
+  color: #34495e;
+}
+
+/* FORM */
+.formBox {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  display: grid;
+  gap: 15px;
+  max-width: 450px;
+}
+
+.formBox select,
+.formBox input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.formBox button {
+  background: #1abc9c;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.formBox button:hover {
+  background: #159a80;
+}
+
+/* REMINDERS */
+.reminderList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.reminderCard {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reminderCard h3 {
+  color: #1abc9c;
+  margin-bottom: 5px;
+}
+
+.reminderCard p {
+  margin: 3px 0;
+  color: #555;
+}
+
+.reminderCard button {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reminderCard button:hover {
+  background: #c0392b;
+}
+
+/* BOTTOM BUTTONS */
+.bottomBtns {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.bottomBtns button {
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  background: #3498db;
+  color: white;
+}
+
+.bottomBtns button:hover {
+  background: #217dbb;
+}
+
+.logoutBtn {
+  background: #e74c3c !important;
+}
+
+.logoutBtn:hover {
+  background: #c0392b !important;
+}

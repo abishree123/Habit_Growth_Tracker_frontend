@@ -1,0 +1,83 @@
+.registerWrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f4f8;
+}
+
+
+.registerContainer {
+  background: #ffffff;
+  width: 360px;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+
+.logo {
+  font-size: 2rem;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+
+.registerForm h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.registerForm label {
+  display: block;
+  text-align: left;
+  margin: 12px 0 5px;
+  font-weight: 500;
+}
+
+.registerForm input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.registerForm input:focus {
+  border-color: #4caf50;
+}
+
+
+.registerForm button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.registerForm button:hover {
+  background: #43a047;
+}
+
+
+.loginLink {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.loginLink a {
+  color: #4caf50;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.loginLink a:hover {
+  text-decoration: underline;
+}

@@ -10,10 +10,15 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    
-    if (email === "abi@gmail.com" && password === "abi123") {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (
+      storedUser &&
+      email === storedUser.email &&
+      password === storedUser.password
+    ) {
       localStorage.setItem("auth", true);
-       navigate("/managehabits");
+      navigate("/managehabits");
     } else {
       alert("Invalid email or password!");
     }
@@ -30,8 +35,8 @@ const Login = () => {
           <label>Email</label>
           <input
             type="email"
-            value={email}
             placeholder="Enter Email"
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
@@ -39,8 +44,8 @@ const Login = () => {
           <label>Password</label>
           <input
             type="password"
-            value={password}
             placeholder="Enter Password"
+            value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />

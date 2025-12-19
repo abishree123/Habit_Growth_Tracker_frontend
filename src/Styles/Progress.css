@@ -1,0 +1,93 @@
+/* MAIN CONTAINER */
+.progressContainer {
+  padding: 30px;
+  max-width: 1100px;
+  margin: auto;
+  font-family: "Segoe UI", sans-serif;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+/* HEADINGS */
+.progressContainer h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.progressContainer h2 {
+  margin: 25px 0 15px;
+  color: #34495e;
+}
+
+/* STATS BOX */
+.statsBox {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #ffffff;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+}
+
+.statsBox p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 8px 12px;
+}
+
+/* CHART BOX */
+.chartBox {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin: 20px 0;
+  height: 320px;
+}
+
+/* INSIGHTS */
+.insightsBox {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  margin-top: 15px;
+}
+
+.insightsBox h2 {
+  margin-bottom: 10px;
+}
+
+.insightsBox p {
+  font-size: 15px;
+  margin: 6px 0;
+  color: #555;
+}
+
+.insightsBox b {
+  color: #1abc9c;
+}
+
+/* NEXT BUTTON */
+.nextBtn {
+  display: block;
+  margin: 30px auto 0;
+  padding: 12px 28px;
+  background: #1abc9c;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nextBtn:hover {
+  background: #159a80;
+  transform: scale(1.05);
+}

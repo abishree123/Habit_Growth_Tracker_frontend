@@ -1,0 +1,72 @@
+.aboutContainer {
+  padding: 30px;
+  max-width: 1000px;
+  margin: auto;
+  background: #f5f7fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.aboutContainer h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 25px;
+}
+
+.aboutCard {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.aboutCard h2 {
+  color: #1abc9c;
+  margin-bottom: 15px;
+}
+
+.aboutCard p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.aboutCard ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+.aboutCard li {
+  margin-bottom: 6px;
+  color: #2c3e50;
+}
+
+.footerText {
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.aboutButtons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.primaryBtn {
+  background: #1abc9c;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.secondaryBtn {
+  border: 2px solid #1abc9c;
+  color: #1abc9c;
+  padding: 8px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+}

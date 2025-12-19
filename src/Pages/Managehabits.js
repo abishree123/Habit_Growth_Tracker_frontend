@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useOutletContext, Link } from "react-router-dom";
 import "../Styles/ManageHabits.css";
 
@@ -11,24 +11,37 @@ const Managehabits = () => {
   const [reminder, setReminder] = useState("");
   const [editingId, setEditingId] = useState(null);
 
-  const saveHabit = () => {
+  // 🔹 Fetch from backend once on mount
+  useEffect(() => {
+    fetch("http://localhost:9000/api/habits")
+      .then(res => res.json())
+      .then(json => setData(json))
+      .catch(err => console.log(err));
+  }, [setData]);
+
+  // 🔹 Add or Update habit
+  const saveHabit = async () => {
     if (!habitName.trim()) return;
 
-    if (editingId) {
-      const updated = habits.map((h) =>
-        h.habitId === editingId  ?
-           { ...h, habitName, frequency, defaultReminder: reminder }
-          : h
+    if (editingId !== null) {
+      await fetch(`http://localhost:9000/api/habits/${editingId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ habitName, frequency, defaultReminder: reminder })
+      });
+
+      const updated = habits.map(h =>
+        h._id === editingId ? { ...h, habitName, frequency, defaultReminder: reminder } : h
       );
       setData(updated);
       setEditingId(null);
     } else {
-      const newHabit = {
-        habitId: "H" + Date.now(),
-        habitName,
-        frequency,
-        defaultReminder: reminder,
-      };
+      const res = await fetch("http://localhost:9000/api/habits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ habitName, frequency, defaultReminder: reminder, done: false, streak: 0 })
+      });
+      const newHabit = await res.json();
       setData([...habits, newHabit]);
     }
 
@@ -37,15 +50,18 @@ const Managehabits = () => {
     setReminder("");
   };
 
-  const deleteHabit = (id) => {
-    setData(habits.filter((h) => h.habitId !== id));
-  };
-
+  // 🔹 Edit habit
   const editHabit = (item) => {
     setHabitName(item.habitName);
     setFrequency(item.frequency);
-    setReminder(item.defaultReminder);
-    setEditingId(item.habitId);
+    setReminder(item.defaultReminder || "");
+    setEditingId(item._id);
+  };
+
+  // 🔹 Delete habit
+  const deleteHabit = async (id) => {
+    await fetch(`http://localhost:9000/api/habits/${id}`, { method: "DELETE" });
+    setData(habits.filter(h => h._id !== id));
   };
 
   return (
@@ -53,31 +69,22 @@ const Managehabits = () => {
       <h1>Manage Habits</h1>
 
       <div className="addBox">
-        <h2>{editingId ? "Edit Habit" : "Add New Habit"}</h2>
+        <h2>{editingId !== null ? "Edit Habit" : "Add New Habit"}</h2>
 
         <label>Habit Name:</label>
-        <input
-          value={habitName}
-          onChange={(e) => setHabitName(e.target.value)}
-        />
+        <input value={habitName} onChange={e => setHabitName(e.target.value)} />
 
         <label>Frequency:</label>
-        <select value={frequency} onChange={(e) => setFrequency(e.target.value)}>
+        <select value={frequency} onChange={e => setFrequency(e.target.value)}>
           <option>Daily</option>
           <option>Weekly</option>
           <option>Hourly</option>
         </select>
 
         <label>Reminder:</label>
-        <input
-          type="time"
-          value={reminder}
-          onChange={(e) => setReminder(e.target.value)}
-        />
+        <input type="time" value={reminder} onChange={e => setReminder(e.target.value)} />
 
-        <button onClick={saveHabit}>
-          {editingId ? "Update Habit" : "Add Habit"}
-        </button>
+        <button onClick={saveHabit}>{editingId !== null ? "Update Habit" : "Add Habit"}</button>
       </div>
 
       <h2>Your Habits</h2>
@@ -92,15 +99,14 @@ const Managehabits = () => {
         </thead>
         <tbody>
           {habits.length ? (
-            habits.map((item) => (
-              <tr key={item.habitId}>
+            habits.map(item => (
+              <tr key={item._id}>
                 <td>{item.habitName}</td>
                 <td>{item.frequency}</td>
                 <td>{item.defaultReminder || "--"}</td>
                 <td>
-                  <span onClick={() => editHabit(item)} className="actionLink">Edit</span>{" "}
-                  |{" "}
-                  <span onClick={() => deleteHabit(item.habitId)} className="actionLink">Delete</span>
+                  <span className="actionLink" onClick={() => editHabit(item)}>Edit</span> |{" "}
+                  <span className="actionLink" onClick={() => deleteHabit(item._id)}>Delete</span>
                 </td>
               </tr>
             ))

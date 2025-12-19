@@ -16,6 +16,8 @@ function Header() {
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/progress">Progress</NavLink>
           <NavLink to="/reminder">Reminder</NavLink>
+           <NavLink to="/about">About</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
         </div>
       </header>
   )

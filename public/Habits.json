@@ -1,31 +1,76 @@
 {
-  "user": {
-    "userId": "U101",
-    "username": "abi123",
-    "email": "abi@gmail.com",
-    "password": "hashed_password",
-    "age": 19
-  },
   "habits": [
     {
-      "habitId": "H201",
+      "habitId": 1,
       "habitName": "Exercise",
       "frequency": "Daily",
-      "defaultReminder": "06:00 PM"
-    }
-  ],
-  "reminders": [
+      "defaultReminder": "06:00 AM",
+      "done": false,
+      "streak": 4
+    },
     {
-      "reminderId": "R301",
-      "habitId": "H201",
-      "time": "07:00 PM"
-    }
-  ],
-  "progress": [
+      "habitId": 2,
+      "habitName": "Study",
+      "frequency": "Daily",
+      "defaultReminder": "08:00 PM",
+      "done": false,
+      "streak": 2
+    },
     {
-      "date": "2025-01-11",
-      "habitId": "H201",
-      "status": "Completed"
+      "habitId": 3,
+      "habitName": "Drink Water",
+      "frequency": "Hourly",
+      "defaultReminder": "--",
+      "done": false,
+      "streak": 1
+    },
+    {
+      "habitId": 4,
+      "habitName": "Meditation",
+      "frequency": "Daily",
+      "defaultReminder": "05:30 AM",
+      "done": true,
+      "streak": 6
+    },
+    {
+      "habitId": 5,
+      "habitName": "Reading",
+      "frequency": "Daily",
+      "defaultReminder": "09:00 PM",
+      "done": false,
+      "streak": 3
+    },
+    {
+      "habitId": 6,
+      "habitName": "Sleep Before 11 PM",
+      "frequency": "Daily",
+      "defaultReminder": "10:30 PM",
+      "done": true,
+      "streak": 5
+    },
+    {
+      "habitId": 7,
+      "habitName": "Journaling",
+      "frequency": "Daily",
+      "defaultReminder": "09:30 PM",
+      "done": false,
+      "streak": 2
+    },
+    {
+      "habitId": 8,
+      "habitName": "Coding Practice",
+      "frequency": "Daily",
+      "defaultReminder": "07:00 PM",
+      "done": true,
+      "streak": 8
+    },
+    {
+      "habitId": 9,
+      "habitName": "Stretching",
+      "frequency": "Daily",
+      "defaultReminder": "06:15 AM",
+      "done": false,
+      "streak": 1
     }
   ]
 }
