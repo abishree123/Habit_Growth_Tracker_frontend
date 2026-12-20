@@ -66,5 +66,6 @@ if (require.main === module) {
   const PORT = process.env.PORT || 9000;
   app.listen(PORT, () => console.log("Server running on port " + PORT));
 }
+app.get("/", (req, res) => res.send("Habit Tracker API is running"));
 
 module.exports = app;
