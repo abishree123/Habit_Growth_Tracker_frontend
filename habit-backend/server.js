@@ -62,5 +62,9 @@ app.delete("/api/habits/:id", async (req, res) => {
     res.status(500).json({ msg: err.message });
   }
 });
-const PORT = process.env.PORT || 9000;
-app.listen(PORT, () => console.log("Server running on port " + PORT));
+if (require.main === module) {
+  const PORT = process.env.PORT || 9000;
+  app.listen(PORT, () => console.log("Server running on port " + PORT));
+}
+
+module.exports = app;
