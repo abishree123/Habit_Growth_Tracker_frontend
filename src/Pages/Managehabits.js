@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useOutletContext, Link } from "react-router-dom";
 import "../Styles/ManageHabits.css";
 
+const API = process.env.REACT_APP_API_URL || "http://localhost:9000";
+
 const Managehabits = () => {
   const { data, setData } = useOutletContext();
   const habits = Array.isArray(data) ? data : [];
@@ -13,7 +15,7 @@ const Managehabits = () => {
 
   // 🔹 Fetch from backend once on mount
   useEffect(() => {
-    fetch("http://localhost:9000/api/habits")
+    fetch(`${API}/api/habits`)
       .then(res => res.json())
       .then(json => setData(json))
       .catch(err => console.log(err));
@@ -24,7 +26,7 @@ const Managehabits = () => {
     if (!habitName.trim()) return;
 
     if (editingId !== null) {
-      await fetch(`http://localhost:9000/api/habits/${editingId}`, {
+      await fetch(`${API}/api/habits/${editingId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ habitName, frequency, defaultReminder: reminder })
@@ -36,7 +38,7 @@ const Managehabits = () => {
       setData(updated);
       setEditingId(null);
     } else {
-      const res = await fetch("http://localhost:9000/api/habits", {
+      const res = await fetch(`${API}/api/habits`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ habitName, frequency, defaultReminder: reminder, done: false, streak: 0 })
@@ -60,7 +62,7 @@ const Managehabits = () => {
 
   // 🔹 Delete habit
   const deleteHabit = async (id) => {
-    await fetch(`http://localhost:9000/api/habits/${id}`, { method: "DELETE" });
+    await fetch(`${API}/api/habits/${id}`, { method: "DELETE" });
     setData(habits.filter(h => h._id !== id));
   };
 
